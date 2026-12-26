@@ -1,0 +1,37 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    C_FORCE_ROOT=false
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    gcc \
+    libpq-dev \
+    libgl1 \
+    libglib2.0-0 \
+    poppler-utils \
+    libzbar0 \
+    clamav \
+    libmagic1 \
+    libimage-exiftool-perl \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir -r requirements.txt \
+    && apt-get purge -y --auto-remove build-essential gcc \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN useradd --create-home --shell /bin/bash celeryuser \
+    && mkdir -p /tmp/approval_portal \
+    && chown -R celeryuser:celeryuser /app /tmp/approval_portal
+
+COPY --chown=celeryuser:celeryuser . .
+
+USER celeryuser
+
+CMD ["celery", "-A", "app.workers.celery_app", "worker", "--queues=cpu", "--concurrency=4", "--pool=prefork", "--loglevel=info"]

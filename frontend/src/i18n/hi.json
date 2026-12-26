@@ -1,0 +1,93 @@
+{
+  "common": {
+    "appName": "AI अनुमोदन पोर्टल",
+    "appTagline": "शिक्षा ऋण सत्यापन",
+    "loading": "लोड हो रहा है...",
+    "save": "सहेजें",
+    "cancel": "रद्द करें",
+    "submit": "जमा करें",
+    "confirm": "पुष्टि करें",
+    "back": "पीछे",
+    "next": "आगे",
+    "close": "बंद करें",
+    "edit": "संपादित करें",
+    "delete": "हटाएं",
+    "view": "देखें",
+    "search": "खोजें",
+    "filter": "फ़िल्टर",
+    "reset": "रीसेट",
+    "actions": "कार्रवाई",
+    "status": "स्थिति",
+    "noData": "कोई डेटा उपलब्ध नहीं",
+    "language": "भाषा",
+    "notifications": "सूचनाएं",
+    "profile": "प्रोफ़ाइल",
+    "logout": "साइन आउट",
+    "yes": "हाँ",
+    "no": "नहीं",
+    "na": "लागू नहीं"
+  },
+  "nav": {
+    "myApplications": "मेरे आवेदन",
+    "newApplication": "नया आवेदन",
+    "reviewQueue": "समीक्षा कतार",
+    "adminDashboard": "अवलोकन",
+    "users": "उपयोगकर्ता",
+    "thresholds": "सीमाएं",
+    "templates": "टेम्पलेट्स",
+    "auditLogs": "ऑडिट लॉग",
+    "analytics": "विश्लेषण"
+  },
+  "auth": {
+    "loginTitle": "वापसी पर स्वागत है",
+    "loginSubtitle": "शिक्षा ऋण आवेदन और सत्यापन प्रबंधित करने के लिए साइन इन करें",
+    "registerTitle": "आवेदक खाता बनाएं",
+    "registerSubtitle": "त्वरित AI दस्तावेज़ सत्यापन के साथ शिक्षा ऋण के लिए आवेदन करें",
+    "email": "ईमेल पता",
+    "password": "पासवर्ड",
+    "confirmPassword": "पासवर्ड की पुष्टि करें",
+    "fullName": "पूरा नाम",
+    "phone": "फ़ोन नंबर",
+    "signIn": "साइन इन करें",
+    "createAccount": "खाता बनाएं",
+    "noAccount": "खाता नहीं है?",
+    "haveAccount": "पहले से खाता है?",
+    "registerLink": "खाता बनाएं",
+    "loginLink": "साइन इन करें"
+  },
+  "dashboard": {
+    "title": "मेरे आवेदन",
+    "subtitle": "अपने शिक्षा ऋण आवेदनों और सत्यापन स्थिति को ट्रैक करें",
+    "newApplication": "नया आवेदन",
+    "emptyTitle": "अभी तक कोई आवेदन नहीं",
+    "continueDraft": "ड्राफ्ट जारी रखें",
+    "viewStatus": "स्थिति देखें",
+    "fixFields": "फ़ील्ड ठीक करें"
+  },
+  "application": {
+    "newTitle": "नया शिक्षा ऋण आवेदन",
+    "saveDraft": "ड्राफ्ट सहेजें",
+    "submitApplication": "आवेदन जमा करें",
+    "steps": {
+      "personal": "व्यक्तिगत विवरण",
+      "education": "शैक्षिक विवरण",
+      "financial": "वित्तीय विवरण",
+      "documents": "दस्तावेज़ अपलोड",
+      "review": "समीक्षा और सबमिट"
+    }
+  },
+  "officer": {
+    "queueTitle": "अधिकारी समीक्षा कतार",
+    "approve": "आवेदन स्वीकृत करें",
+    "reject": "आवेदन अस्वीकृत करें",
+    "requestCorrection": "सुधार का अनुरोध करें"
+  },
+  "admin": {
+    "dashboardTitle": "प्रशासन कंसोल",
+    "usersTitle": "उपयोगकर्ता प्रबंधन",
+    "thresholdsTitle": "सत्यापन सीमाएं",
+    "templatesTitle": "दस्तावेज़ टेम्पलेट्स",
+    "auditLogsTitle": "सिस्टम ऑडिट लॉग",
+    "analyticsTitle": "सत्यापन विश्लेषण"
+  }
+}

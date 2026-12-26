@@ -1,0 +1,46 @@
+FROM nvidia/cuda:12.1.1-runtime-ubuntu22.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3.11 \
+    python3.11-dev \
+    python3.11-venv \
+    build-essential \
+    git \
+    curl \
+    libpq-dev \
+    libgl1 \
+    libglib2.0-0 \
+    libgomp1 \
+    poppler-utils \
+    libzbar0 \
+    clamav \
+    libmagic1 \
+    libimage-exiftool-perl \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN python3.11 -m venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN /opt/venv/bin/pip install --no-cache-dir --upgrade pip setuptools wheel \
+    && /opt/venv/bin/pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cu121 \
+        torch==2.5.1 torchvision==0.20.1 \
+    && /opt/venv/bin/pip install --no-cache-dir --extra-index-url https://download.pytorch.org/whl/cu121 \
+        -r requirements.txt
+
+RUN useradd --create-home --shell /bin/bash gpuworker \
+    && mkdir -p /app/ml/models /tmp/approval_portal \
+    && chown -R gpuworker:gpuworker /app /tmp/approval_portal
+
+COPY --chown=gpuworker:gpuworker . .
+
+USER gpuworker
+
+CMD ["celery", "-A", "app.workers.celery_app", "worker", "--queues=gpu", "--concurrency=2", "--pool=prefork", "--loglevel=info"]
